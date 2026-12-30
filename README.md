@@ -1,37 +1,85 @@
-# Hastane Randevu Sistemi
-Python/Tkinter tabanlı basit hastane randevu otomasyonu. Hasta kaydı, randevu alma/iptal etme ve doktor paneli özelliklerini içerir. Veri saklama için JSON kullanılmıştır.
+<div align="center">
 
-Bu proje, Python'un standart GUI kütüphanesi olan Tkinter kullanılarak geliştirilmiş, basit ve kullanıcı dostu bir masaüstü hastane randevu yönetimi uygulamasıdır. Uygulama, hasta ve doktor olmak üzere iki farklı kullanıcı rolünü destekler ve tüm verileri yerel JSON dosyalarında saklayarak kalıcı bir veri yapısı sunar.
+# 🏥 Hospital Appointment System
 
-## Projenin Amacı
+**Desktop appointment management app with patient and doctor portals**
 
-Bu uygulamanın temel amacı, hastaların kolayca sisteme kaydolup istedikleri bölüm ve doktordan randevu alabilmelerini, mevcut randevularını görüntüleyip iptal edebilmelerini sağlamaktır. Aynı zamanda doktorların da kendi panellerinden üzerlerine atanmış randevuları takip etmelerine olanak tanır.
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Tkinter-GUI-2C5364?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Storage-JSON-000000?style=for-the-badge&logo=json&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Dependencies-none-brightgreen?style=for-the-badge"/>
+</p>
 
-## Özellikler
+</div>
 
-Uygulama, kullanıcı rollerine göre ayrılmış zengin bir özellik seti sunar:
+---
 
-### Hasta Arayüzü
-*   **Kullanıcı Kaydı:** Yeni hastalar ad, soyad, e-posta ve şifre bilgileriyle kolayca sisteme kayıt olabilirler.
-*   **Güvenli Giriş:** Kayıtlı hastalar e-posta ve şifreleriyle sisteme giriş yapabilirler.
-*   **Dinamik Randevu Alma:**
-    *   Bölüm (Kardiyoloji, KBB, vb.) seçimi yapabilirler.
-    *   Seçilen bölüme göre sistemde kayıtlı doktorlar otomatik olarak listelenir.
-    *   İstenilen tarih ve saat formatına göre randevu oluşturabilirler.
-*   **Randevu Yönetimi:**
-    *   **Gelecek ve Geçmiş Randevular:** Tüm randevularını "Gelecek" ve "Geçmiş" olarak iki ayrı listede görüntüleyebilirler.
-    *   **Randevu İptali:** Henüz tarihi gelmemiş bir randevuyu kolayca iptal edebilirler.
+## 📌 Overview
 
-### Doktor Arayüzü
-*   **Doktor Girişi:** Doktorlar, sisteme kayıtlı ad-soyad ve şifre bilgileriyle kendi panellerine erişebilirler.
-*   **Randevu Listeleme:** Kendilerine atanmış tüm randevuları (hem geçmiş hem de gelecek) hasta bilgileriyle birlikte görüntüleyebilirler.
-*   **Durum Takibi:** Randevular, tarihine göre "Gelecek" veya "Geçmiş" olarak otomatik etiketlenir.
+A lightweight **hospital appointment automation** app built with Python's standard GUI library, **Tkinter** (with `ttk` widgets).
 
-## Kullanılan Teknolojiler
+It supports two roles, **patient** and **doctor**, and stores all data in local JSON files. It runs with **zero external dependencies**.
 
-*   **Programlama Dili:** Python 3
-*   **Arayüz (GUI):** Tkinter (Daha modern bir görünüm için `ttk` modülü ile)
-*   **Veri Saklama:** JSON (Hasta ve doktor verileri için)
-*   **Standart Kütüphaneler:** `os`, `datetime`, `re`, `json`
+---
 
-Uygulama ilk kez çalıştırıldığında, verilerin saklanacağı `hastane_verileri` adında bir klasör ve içinde varsayılan doktor bilgilerini içeren `doktorlar.json` dosyası otomatik olarak oluşturulur.
+## ✨ Features
+
+### 🧑 Patient Portal
+- **Registration & login** with name, email and password (input validated with regex)
+- **Dynamic booking**: pick a department (Cardiology, ENT, …) and the doctor list updates automatically
+- **Choose a date & time** for the appointment
+- **Upcoming / past views**: appointments are split into two lists by date
+- **Cancel** any upcoming appointment
+
+### 🩺 Doctor Portal
+- **Doctor login** with name and password
+- **Appointment list** with patient details, both upcoming and past
+- **Automatic status tags** (*Upcoming* / *Past*) based on the current date
+
+---
+
+## 🏗️ Design
+
+```text
+┌──────────────────────── Uygulama (tk.Tk) ────────────────────────┐
+│  Frame router: cerceveyi_degistir()                               │
+│                                                                   │
+│   GirisCercevesi ──► Patient frame  ──► book / list / cancel      │
+│   (login & sign-up)  Doctor frame   ──► view assigned appointments│
+└───────────────────────────────┬───────────────────────────────────┘
+                                │  object ⇄ dict serialization
+                    ┌───────────┴───────────┐
+                    │  Hasta    │   Doktor  │   ← domain models
+                    └───────────┬───────────┘
+                                ▼
+                  hastane_verileri/*.json  (persistent storage)
+```
+
+- **OOP domain models**: `Hasta` (patient) and `Doktor` (doctor), each with dict serialization for JSON storage
+- **Single-window frame navigation**: one `Tk` root that swaps frames
+- **Auto-bootstrap**: on first run it creates `hastane_verileri/` with a default `doktorlar.json`
+- **Safe shutdown**: all data is saved when the window closes
+
+---
+
+## 🚀 Getting Started
+
+```bash
+git clone https://github.com/Banihzn/Hastane-Randevu-Sistemi.git
+cd Hastane-Randevu-Sistemi
+python Hastane_Randevu_Sistemi.py
+```
+
+Requires **Python 3.8+**. Tkinter ships with the standard Python installer.
+
+---
+
+## 👥 Team
+
+Developed as a team project.
+
+| Contributor | GitHub |
+|---|---|
+| Ali Said Şaşmaz | [@Alisasmaz1](https://github.com/Alisasmaz1) |
+| Bani Haznevi | [@Banihzn](https://github.com/Banihzn) |
